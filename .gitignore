@@ -4,7 +4,7 @@
 !.env.example
 runtime/
 var/
-logs/
+/logs/
 
 # Python
 __pycache__/
