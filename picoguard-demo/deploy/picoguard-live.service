@@ -1,0 +1,22 @@
+[Unit]
+Description=PicoGuard live demo API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+Group=YOUR_LINUX_USER
+WorkingDirectory=/path/to/net_security_release/picoguard-demo
+Environment=HOME=/home/YOUR_LINUX_USER
+Environment=PYTHONUNBUFFERED=1
+Environment=PICOCLAW_HOME=/path/to/net_security_release/runtime/picoclaw-home
+Environment=PICOCLAW_CONFIG=/path/to/net_security_release/runtime/picoclaw-home/config.json
+Environment=PICOCLAW_WORKSPACE=/path/to/net_security_release/runtime/picoclaw-home/workspace
+Environment=PICOCLAW_BIN=/path/to/net_security_release/picoclaw/build/picoclaw
+ExecStart=/usr/bin/python3 /path/to/net_security_release/picoguard-demo/live_demo_server.py --host 127.0.0.1 --port 8766
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

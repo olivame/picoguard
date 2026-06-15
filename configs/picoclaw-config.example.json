@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "agents": {
+    "defaults": {
+      "workspace": "./runtime/picoclaw-home/workspace",
+      "restrict_to_workspace": true
+    }
+  }
+}

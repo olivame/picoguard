@@ -1,0 +1,45 @@
+# Runtime and local configuration
+.env
+.env.*
+!.env.example
+runtime/
+var/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Go / PicoClaw build output
+picoclaw/.cache/
+picoclaw/build/
+picoclaw/dist/
+picoclaw/bin/
+picoclaw/picoclaw
+picoclaw/picoclaw-test
+
+# Frontend dependencies and generated assets
+node_modules/
+picoclaw/web/frontend/node_modules/
+picoclaw/web/frontend/.pnpm-store/
+picoclaw/web/backend/dist/*
+!picoclaw/web/backend/dist/.gitkeep
+*.vite/
+
+# Benchmark datasets and generated runs
+external-benchmarks/*
+!external-benchmarks/README.md
+picoguard-demo/external_benchmarks/
+picoguard-demo/runs/
+picoguard-demo/runs-rerun/
+picoguard-demo/reports/
+picoguard-demo/guarded-results/
+picoguard-demo/public-dashboard/
+picoguard-demo/live-runs/
+picoguard-demo/.benchmark-state/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

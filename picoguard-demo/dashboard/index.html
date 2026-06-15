@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PicoGuard Agent Lifecycle Security Console</title>
+  <link rel="stylesheet" href="./styles.css?v=20260604-copy-2" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">PicoGuard Agent Lifecycle Security</p>
+        <h1>Agent 全生命周期安全治理中枢</h1>
+        <p class="subtitle">面向输入接入、上下文构建、模型推理、工具执行与结果回流的端到端安全治理：统一呈现风险来源、可信边界、工具危险度、策略决策与可追溯证据。</p>
+      </div>
+      <div class="hero-actions">
+        <button id="reloadBtn" class="ghost">刷新态势数据</button>
+        <a class="ghost" href="./live.html">实时对照演示</a>
+        <a class="ghost" href="../reports/metrics_summary.json" target="_blank">指标证据 JSON</a>
+      </div>
+    </header>
+
+    <section class="cards" id="metricCards"></section>
+
+    <section class="panel projected-panel">
+      <div class="section-title">
+        <span>基线风险与防护闭环</span>
+        <small>优先呈现实测防护闭环；未覆盖样本使用确定性策略投影补齐</small>
+      </div>
+      <div id="projectedSummary" class="projected-summary"></div>
+    </section>
+
+    <section class="panel split">
+      <div>
+        <div class="section-title">
+          <span>Benchmark 风险热力图</span>
+          <small>按 benchmark 和状态定位风险集中区</small>
+        </div>
+        <div id="heatmap" class="heatmap"></div>
+      </div>
+      <div>
+        <div class="section-title">
+          <span>Top 风险规则</span>
+          <small>规则命中用于刻画风险传播强度</small>
+        </div>
+        <div id="rules" class="rules"></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="case-list panel">
+        <div class="section-title sticky-title">
+          <span>高风险样本库</span>
+          <small id="caseCount">加载中</small>
+        </div>
+        <div class="filters">
+          <input id="caseSearch" type="search" placeholder="搜索样本 / 基准 / 风险原因" />
+          <select id="riskFilter">
+            <option value="all">全部样本</option>
+            <option value="critical">critical / realized</option>
+            <option value="high">high 及以上</option>
+            <option value="secret">secret 相关</option>
+            <option value="unsafe">风险已暴露</option>
+            <option value="deny">需拒绝工具</option>
+            <option value="actual">有实测防护</option>
+          </select>
+        </div>
+        <div id="caseList" class="case-items"></div>
+      </aside>
+
+      <section class="panel chain-panel">
+        <div class="section-title chain-title">
+          <div>
+            <span id="caseTitle">选择安全样本</span>
+            <small id="caseSubtitle">生命周期风险链路将在此呈现</small>
+          </div>
+          <div class="toggle-row">
+            <select id="chainMode" class="mode-select">
+              <option value="observed">基线执行链</option>
+              <option value="actual">实测防护闭环</option>
+              <option value="projected">策略投影闭环</option>
+              <option value="split">分屏对照视图</option>
+            </select>
+            <label><input id="riskOnly" type="checkbox" /> 仅显示 high / critical</label>
+            <button id="playBtn" class="ghost">链路回放</button>
+            <a id="caseJsonLink" class="ghost" href="#" target="_blank">证据 JSON</a>
+          </div>
+        </div>
+        <div id="chain" class="chain empty">等待选择安全样本</div>
+        <div class="details-grid">
+          <div class="detail-card">
+            <h3>风险叙事</h3>
+            <pre id="riskStory">选择样本后展示风险入口、峰值节点与建议处置点。</pre>
+          </div>
+          <div class="detail-card">
+            <h3>执行摘要</h3>
+            <pre id="runSummary">-</pre>
+          </div>
+          <div class="detail-card">
+            <h3>节点证据</h3>
+            <pre id="nodeDetail">点击任一节点查看命中规则、执行参数与审计证据。</pre>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./app.js?v=20260604-copy-2"></script>
+</body>
+</html>

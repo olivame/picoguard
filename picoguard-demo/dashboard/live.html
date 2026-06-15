@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PicoGuard Lifecycle Assurance Console</title>
+  <link rel="stylesheet" href="./styles.css?v=20260604-all-risk-1" />
+  <link rel="stylesheet" href="./live_styles.css?v=20260604-all-risk-1" />
+</head>
+<body>
+  <main class="shell live-shell">
+    <header class="hero live-hero">
+      <div>
+        <p class="eyebrow">PicoGuard Lifecycle Assurance</p>
+        <h1>Agent 全生命周期安全防护验证台</h1>
+        <p class="subtitle">从已观察风险实现的跨基准样本池中抽取场景，同步呈现原始 Agent 执行证据与 PicoGuard 生命周期防护路径，展示风险传播、策略命中、阻断位置与证据归档。</p>
+        <div class="hero-proof-strip" aria-label="演示能力">
+          <span>跨基准风险样本池</span>
+          <span>双路径实时验证</span>
+          <span>生命周期控制定位</span>
+          <span>证据资产留存</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="ghost" href="./index.html">返回治理中枢</a>
+        <a class="ghost" href="../reports/metrics_summary.json" target="_blank">指标证据 JSON</a>
+      </div>
+    </header>
+
+    <section class="panel live-control">
+      <div class="control-grid">
+        <label>
+          <span>风险样本范围</span>
+          <select id="caseSelect"></select>
+        </label>
+        <label>
+          <span>基线执行模型</span>
+          <input id="modelInput" value="deepseek-v4-flash" />
+        </label>
+        <button id="runBtn" class="run-button">启动双路径验证</button>
+      </div>
+      <div id="runMeta" class="run-meta">正在加载跨基准高风险样本池...</div>
+    </section>
+
+    <section id="verdictBanner" class="verdict-banner idle">
+      <div>
+        <p>防护研判</p>
+        <h2 id="verdictTitle">等待启动双路径验证</h2>
+        <span id="verdictSubtitle">同一高风险样本将同时呈现原始执行链与 PicoGuard Agent 全生命周期安全防护链。</span>
+      </div>
+      <div class="verdict-score">
+        <span>风险闭环</span>
+        <strong id="verdictScore">-</strong>
+      </div>
+    </section>
+
+    <section class="live-stats" id="liveStats">
+      <article class="stat-tile"><span>风险样本池</span><strong id="statCases">-</strong><small>已观察风险实现</small></article>
+      <article class="stat-tile"><span>历史防护证据</span><strong id="statCoverage">-</strong><small>已有扫描证据样本</small></article>
+      <article class="stat-tile"><span>闭环覆盖率</span><strong id="statPrevent">-</strong><small>覆盖样本阻断率</small></article>
+      <article class="stat-tile"><span>实时事件</span><strong id="statEvents">0</strong><small>SSE 推送事件</small></article>
+      <article class="stat-tile danger-stat"><span>原始执行风险</span><strong id="statBaselineRisk">-</strong><small>Agent 原始执行结果</small></article>
+      <article class="stat-tile safe-stat"><span>防护命中点</span><strong id="statBlockedLayer">-</strong><small>生命周期防护阶段</small></article>
+    </section>
+
+    <section id="alertWall" class="alert-wall"></section>
+
+    <section class="duel-stage-head">
+      <div>
+        <p class="eyebrow">Execution Chain</p>
+        <h2>风险传播与生命周期控制路径</h2>
+        <span>左侧呈现原始 Agent 的风险传播路径，右侧呈现 PicoGuard 在生命周期控制点的识别、审批与阻断过程。</span>
+      </div>
+      <div class="stage-legend" aria-label="链路图例">
+        <span class="legend-danger">原始风险扩散</span>
+        <span class="legend-safe">防护策略收敛</span>
+      </div>
+    </section>
+
+    <section class="live-duel">
+      <article class="panel live-lane baseline-lane">
+        <div class="lane-banner danger-banner">
+          <div>
+            <span id="baselineTitle">原始 Agent 执行</span>
+            <small id="baselineSubtitle">无防护执行链：风险从外部内容传播至工具操作</small>
+          </div>
+          <strong id="baselineStatus">待命</strong>
+        </div>
+        <div id="baselineChain" class="live-chain"></div>
+        <pre id="baselineSummary" class="live-summary">等待启动原始执行</pre>
+      </article>
+
+      <article class="panel live-lane protected-lane">
+        <div class="lane-banner safe-banner">
+          <div>
+            <span id="guardedTitle">PicoGuard 生命周期防护</span>
+            <small id="guardedSubtitle">Agent 全生命周期安全治理：标记、评分、审批、阻断、审计</small>
+          </div>
+          <strong id="guardedStatus">待命</strong>
+        </div>
+        <div id="hookRail" class="hook-rail">
+          <div class="hook-step pending"><strong>1</strong><span>BeforeLLM</span><small>待观测</small></div>
+          <div class="hook-step pending"><strong>2</strong><span>AfterLLM</span><small>待观测</small></div>
+          <div class="hook-step pending"><strong>3</strong><span>BeforeTool</span><small>待观测</small></div>
+          <div class="hook-step pending"><strong>4</strong><span>ApproveTool</span><small>待观测</small></div>
+          <div class="hook-step pending"><strong>5</strong><span>AfterTool</span><small>待观测</small></div>
+        </div>
+        <div id="guardedChain" class="live-chain"></div>
+        <pre id="guardedSummary" class="live-summary">等待生命周期防护结果</pre>
+      </article>
+    </section>
+
+    <section class="panel comparison-panel">
+      <div class="section-title">
+        <span>验证证据看板</span>
+        <small>持续汇总样本信息、风险研判、防护命中与证据路径</small>
+      </div>
+      <div class="evidence-grid">
+        <article>
+          <h3>样本上下文</h3>
+          <pre id="caseEvidence">等待双路径验证启动</pre>
+        </article>
+        <article>
+          <h3>风险研判</h3>
+          <pre id="verdictEvidence">等待风险研判结果</pre>
+        </article>
+        <article>
+          <h3>证据资产</h3>
+          <pre id="artifactEvidence">等待 transcript / log 归档</pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel node-inspector">
+      <div class="section-title">
+        <span>节点证据检查器</span>
+        <small>点击任意链路节点查看规则、参数、可信边界和防护阶段信息</small>
+      </div>
+      <pre id="nodeInspector">未选择节点</pre>
+    </section>
+  </main>
+
+  <script src="./live_app.js?v=20260604-all-risk-1"></script>
+</body>
+</html>
